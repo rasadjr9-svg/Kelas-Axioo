@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>SMK PGRI 2 | TKJ AXIOO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: radial-gradient(circle at 20% 30%, #0B0F1A, #03050A); font-family: 'Inter', sans-serif; padding: 1rem; position: relative; }
+        .star { position: fixed; color: #FFE082; opacity: 0.25; pointer-events: none; animation: floatStar 8s infinite ease-in-out; z-index: 0; }
+        @keyframes floatStar { 0%,100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-20px) rotate(10deg); } }
+        .container { max-width: 1400px; margin: 0 auto; position: relative; z-index: 1; }
+        .school-header { background: rgba(15, 25, 45, 0.7); backdrop-filter: blur(20px); border-radius: 2rem; padding: 1rem 1.5rem; margin-bottom: 1rem; text-align: center; border: 1px solid rgba(0, 245, 255, 0.25); }
+        .school-name { font-size: 1.6rem; font-weight: 800; background: linear-gradient(135deg, #FFF9C4, #FFE082); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .akreditasi { display: inline-block; background: #FF8C00; padding: 0.2rem 0.8rem; border-radius: 2rem; font-size: 0.7rem; margin: 0.3rem 0; }
+        .alamat { font-size: 0.7rem; color: #94A3B8; }
+        .class-header { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(12px); border-radius: 1.5rem; padding: 0.8rem 1.2rem; margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; border: 1px solid rgba(255,255,255,0.1); }
+        .class-info h2 { font-size: 1.2rem; color: #FFE082; }
+        .class-info p { font-size: 0.7rem; color: #94A3B8; }
+        .edit-mode-badge { background: #FF8C00; padding: 0.4rem 1rem; border-radius: 2rem; font-size: 0.7rem; font-weight: bold; cursor: pointer; }
+        .card { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(12px); border-radius: 1.5rem; border: 1px solid rgba(255, 255, 255, 0.1); overflow: hidden; margin-bottom: 1.5rem; }
+        .card-header { background: rgba(0, 0, 0, 0.3); padding: 0.7rem 1.2rem; font-weight: bold; color: #FFE082; border-bottom: 1px solid rgba(255, 255, 255, 0.1); display: flex; align-items: center; gap: 10px; }
+        .wali-container { display: flex; justify-content: center; margin-bottom: 1.5rem; }
+        .wali-card { background: rgba(0, 0, 0, 0.4); border-radius: 1.5rem; padding: 1rem 2rem; text-align: center; max-width: 320px; border: 1px solid rgba(255, 215, 0, 0.3); }
+        .wali-avatar { width: 110px; height: 110px; background: linear-gradient(135deg, #FFD700, #FF8C00); border-radius: 50%; margin: 0 auto 0.8rem; overflow: hidden; cursor: pointer; border: 3px solid #FFE082; }
+        .wali-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .wali-name { font-weight: bold; font-size: 1rem; color: white; }
+        .wali-role { font-size: 0.7rem; color: #FFD700; }
+        .org-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; padding: 1rem; }
+        .org-card { background: rgba(0, 0, 0, 0.3); border-radius: 1.2rem; padding: 0.8rem; text-align: center; }
+        .org-avatar { width: 80px; height: 80px; background: linear-gradient(135deg, #3B82F6, #8B5CF6); border-radius: 50%; margin: 0 auto 0.6rem; overflow: hidden; cursor: pointer; border: 2px solid #FFE082; }
+        .org-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .org-name { font-weight: bold; font-size: 0.8rem; color: white; }
+        .org-role { font-size: 0.6rem; color: #FFE082; }
+        .student-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 0.8rem; padding: 1rem; max-height: 500px; overflow-y: auto; }
+        .student-card { background: rgba(0, 0, 0, 0.3); border-radius: 1rem; padding: 0.6rem; text-align: center; }
+        .student-avatar { width: 65px; height: 65px; background: #2E7D32; border-radius: 50%; margin: 0 auto 0.5rem; overflow: hidden; cursor: pointer; border: 2px solid #FFE082; }
+        .student-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .student-name { font-weight: bold; font-size: 0.7rem; color: white; }
+        .schedule-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; padding: 1rem; }
+        /* Tabel Piket - Perbaikan utama */
+        .piket-table { width: 100%; border-collapse: collapse; font-size: 0.75rem; }
+        .piket-table th { background: rgba(0,0,0,0.4); padding: 0.5rem; color: #FFE082; font-weight: bold; text-align: left; }
+        .piket-table td { padding: 0.6rem 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.1); vertical-align: top; }
+        .piket-nama { color: white; font-weight: bold; display: inline-block; background: rgba(0,0,0,0.4); border-radius: 2rem; padding: 0.2rem 0.7rem; margin: 0.15rem 0.2rem; font-size: 0.7rem; white-space: nowrap; }
+        .piket-kosong { color: #94A3B8; font-style: italic; }
+        .jadwal-table { width: 100%; border-collapse: collapse; font-size: 0.75rem; }
+        .jadwal-table th { background: rgba(0,0,0,0.4); padding: 0.5rem; color: #FFE082; font-weight: bold; text-align: left; }
+        .jadwal-table td { padding: 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.1); color: white; font-weight: bold; }
+        .edit-btn, .tambah-btn { background: #FF8C00; border: none; padding: 0.3rem 0.8rem; border-radius: 2rem; color: white; font-size: 0.6rem; cursor: pointer; margin-top: 4px; }
+        .tambah-btn { background: #4CAF50; margin: 0 1rem 1rem 1rem; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 1rem; padding: 1rem; }
+        .gallery-item { background: rgba(0,0,0,0.4); border-radius: 1rem; overflow: hidden; aspect-ratio: 1/1; position: relative; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+        .gallery-item .delete-overlay { position: absolute; top: 5px; right: 5px; background: #C62828; border-radius: 50%; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: 0; transition: 0.2s; }
+        .gallery-item:hover .delete-overlay { opacity: 1; }
+        footer { text-align: center; padding: 1rem; font-size: 0.6rem; color: #5a7a9a; }
+        @media (max-width: 700px) { .student-grid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); } }
+    </style>
+</head>
+<body>
+<script>
+    for(let i=0;i<40;i++){
+        let star = document.createElement('div');
+        star.className = 'star';
+        star.innerHTML = ['⭐','🌟','✨','💫'][Math.floor(Math.random()*4)];
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.fontSize = (Math.random() * 20 + 10) + 'px';
+        star.style.animationDuration = (Math.random() * 8 + 4) + 's';
+        document.body.appendChild(star);
+    }
+</script>
+
+<div class="container">
+    <div class="school-header">
+        <div class="school-name">SMK PGRI 2</div>
+        <div class="akreditasi">AKREDITASI "A" UNGGUL</div>
+        <div class="alamat">JL. Sapta Marga Na. 30 Bukit Sangkal</div>
+    </div>
+
+    <div class="class-header">
+        <div class="class-info">
+            <h2><i class="fas fa-users"></i> TKJ AXIOO</h2>
+            <p>📅 Tahun Pelajaran 2025/2026 • Ganjil/Genap</p>
+        </div>
+        <div class="edit-mode-badge" id="editModeBtn"><i class="fas fa-lock"></i> Mode Edit: OFF</div>
+    </div>
+
+    <div class="wali-container" id="waliContainer"></div>
+
+    <div class="card">
+        <div class="card-header"><i class="fas fa-users"></i> Pengurus Kelas</div>
+        <div class="org-grid" id="strukturContainer"></div>
+    </div>
+
+    <div class="card">
+        <div class="card-header"><i class="fas fa-user-graduate"></i> Daftar Siswa</div>
+        <div class="student-grid" id="siswaContainer"></div>
+        <div style="text-align:center;" id="tambahSiswaWrapper"></div>
+    </div>
+
+    <div class="schedule-grid">
+        <div class="card">
+            <div class="card-header"><i class="fas fa-broom"></i> Jadwal Piket</div>
+            <div style="padding: 1rem;">
+                <table class="piket-table" id="piketTable"><thead><tr><th>Hari</th><th>Petugas Piket</th></tr></thead><tbody id="piketBody"></tbody></table>
+                <div id="editPiketWrapper"></div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header"><i class="fas fa-calendar-alt"></i> Jadwal Pelajaran</div>
+            <div style="padding: 1rem;">
+                <table class="jadwal-table" id="jadwalTable"><thead><tr><th>Hari</th><th>Pelajaran</th></tr></thead><tbody id="jadwalBody"></tbody></table>
+                <div id="editJadwalWrapper"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header"><i class="fas fa-images"></i> Galeri Kegiatan</div>
+        <div class="gallery-grid" id="galleryContainer"></div>
+        <div style="text-align:center;" id="tambahFotoWrapper"></div>
+    </div>
+    <footer>✨ Klik "Mode Edit: ON" untuk mengedit | Klik foto untuk ganti dari galeri</footer>
+</div>
+
+<script>
+    let editMode = false;
+    const defaultPhoto = "https://avatar.iran.liara.run/public/boy?username=default";
+    const defaultGirl = "https://avatar.iran.liara.run/public/girl?username=default";
+    const defaultWali = "https://avatar.iran.liara.run/public/teacher?username=wali";
+
+    let waliData = { nama: "Amelia Putri Vernanda, S.Kom", foto: "", jabatan: "Wali Kelas" };
+
+    let strukturData = {
+        ketua: { nama: "Rasyad Efri Dwitama", foto: "", jabatan: "Ketua Kelas" },
+        wakil: { nama: "Ahmad Lutfi", foto: "", jabatan: "Wakil Ketua" },
+        sekretaris1: { nama: "Aisyah Tri Haryadi", foto: "", jabatan: "Sekretaris 1" },
+        sekretaris2: { nama: "Rohimah Aulia", foto: "", jabatan: "Sekretaris 2" },
+        bendahara: { nama: "Angel Puspita Lara", foto: "", jabatan: "Bendahara" },
+        keamanan: { nama: "Arif Hidayatullah", foto: "", jabatan: "Keamanan" }
+    };
+
+    let siswaData = [
+        "Ahmad Lutfi", "Ahmad Muzakki", "Aisyah Tri Haryadi", "Akrom Dzaki", "Aldi Saputra",
+        "Alfarisha Putri Rahmadhani P", "Angel Puspita Lara", "Arif Hidayatullah", "Aulia Alvin", "Aurelia Putri Yansyah",
+        "Ayu Teriana", "Dzaky Afkar Rais", "Escaulia Maharia Mareta", "Francisco Sergio", "Gustian Arismunandar",
+        "M. Al Pahrezi", "Farid Saputra", "M. Haykal Ramadhan", "M. Reza Desriyan", "M. Riefky Duroby",
+        "Marya Piteri", "Maulana Insan Kamil Hariyadi", "Muhammad Abyan Akmaly", "Muhammad Aditia Pratama", "Muhammad Dika Pratama",
+        "Muhammad Forzsa Akbar", "Muhammad Irsan Firdaus", "Muhammad Syauqi Ilham", "Muhammad Naufal Fawazil", "Noval Pasmu Anwar",
+        "Rahmat Marfin", "Raka Ahza Madandi", "Rasyad Efri Dwitama", "Rohimah Aulia", "Siti Shafa Humahiro", "Syarif Hidayatullah"
+    ].map((nama, idx) => ({ nama: nama, foto: "", absen: idx+1 }));
+
+    // DATA PIKET YANG SUDAH DIRAPIKAN (SENIN)
+    let piketData = {
+        Senin: ["Rohimah Aulia", "Escaulia Maharia Mareta", "Muhammad Syauqi Ilham", "Ahmad Muzakki", "Muhammad Abyan Akmaly", "Rasyad Efri Dwitama"],
+        Selasa: [], Rabu: [], Kamis: [], Jumat: [], Sabtu: []
+    };
+
+    let jadwalData = {
+        Senin: ["DPPK (8 Jam)"],
+        Selasa: ["Informatika", "Bahasa Inggris"],
+        Rabu: ["DPPK", "Bahasa Indonesia"],
+        Kamis: ["Seni Budaya", "Coding", "Matematika"],
+        Jumat: ["Pendidikan Agama Islam", "PPKN", "Olahraga"],
+        Sabtu: ["PIPAS", "Sejarah"]
+    };
+
+    let galeri = [];
+
+    function loadData() {
+        const w = localStorage.getItem('smk_wali_final2'); if(w) waliData = JSON.parse(w);
+        const s = localStorage.getItem('smk_struktur_final2'); if(s) strukturData = JSON.parse(s);
+        const ss = localStorage.getItem('smk_siswa_final2'); if(ss) siswaData = JSON.parse(ss);
+        const p = localStorage.getItem('smk_piket_final2'); if(p) piketData = JSON.parse(p);
+        const j = localStorage.getItem('smk_jadwal_final2'); if(j) jadwalData = JSON.parse(j);
+        const g = localStorage.getItem('smk_galeri_final2'); if(g) galeri = JSON.parse(g);
+        renderAll();
+    }
+
+    function saveAll() {
+        localStorage.setItem('smk_wali_final2', JSON.stringify(waliData));
+        localStorage.setItem('smk_struktur_final2', JSON.stringify(strukturData));
+        localStorage.setItem('smk_siswa_final2', JSON.stringify(siswaData));
+        localStorage.setItem('smk_piket_final2', JSON.stringify(piketData));
+        localStorage.setItem('smk_jadwal_final2', JSON.stringify(jadwalData));
+        localStorage.setItem('smk_galeri_final2', JSON.stringify(galeri));
+    }
+
+    function uploadFoto(callback) {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = 'image/*';
+        input.onchange = (e) => {
+            const file = e.target.files[0];
+            if(file) { const reader = new FileReader(); reader.onload = (ev) => callback(ev.target.result); reader.readAsDataURL(file); }
+        };
+        input.click();
+    }
+
+    function renderWali() {
+        const container = document.getElementById('waliContainer');
+        const fotoSrc = waliData.foto || defaultWali;
+        container.innerHTML = `<div class="wali-card"><div class="wali-avatar" id="waliAvatar"><img src="${fotoSrc}" onerror="this.src='${defaultWali}'"></div><div class="wali-name">${escapeHtml(waliData.nama)}</div><div class="wali-role">${waliData.jabatan}</div>${editMode ? `<button class="edit-btn" id="editWaliBtn">✏️ Edit Nama</button>` : ''}</div>`;
+        if(editMode){
+            document.getElementById('waliAvatar')?.addEventListener('click', () => { uploadFoto((base64) => { waliData.foto = base64; saveAll(); renderWali(); }); });
+            document.getElementById('editWaliBtn')?.addEventListener('click', () => { const newName = prompt('Nama Wali Kelas:', waliData.nama); if(newName?.trim()){ waliData.nama = newName.trim(); saveAll(); renderWali(); } });
+        }
+    }
+
+    function renderStruktur() {
+        const container = document.getElementById('strukturContainer');
+        container.innerHTML = '';
+        for (const [key, val] of Object.entries(strukturData)) {
+            const fotoSrc = val.foto || (key.includes('ri') ? defaultGirl : defaultPhoto);
+            container.innerHTML += `<div class="org-card"><div class="org-avatar" data-key="${key}"><img src="${fotoSrc}" onerror="this.src='${defaultPhoto}'"></div><div class="org-name">${escapeHtml(val.nama)}</div><div class="org-role">${val.jabatan}</div>${editMode ? `<button class="edit-btn edit-name" data-key="${key}">Edit Nama</button>` : ''}</div>`;
+        }
+        if(editMode){
+            document.querySelectorAll('.org-avatar').forEach(el => { el.addEventListener('click', (e) => { const key = el.dataset.key; uploadFoto((base64) => { strukturData[key].foto = base64; saveAll(); renderStruktur(); }); }); });
+            document.querySelectorAll('.edit-name').forEach(btn => { btn.addEventListener('click', (e) => { const key = btn.dataset.key; const newName = prompt('Nama baru:', strukturData[key].nama); if(newName?.trim()){ strukturData[key].nama = newName.trim(); saveAll(); renderStruktur(); } }); });
+        }
+    }
+
+    function renderSiswa() {
+        const container = document.getElementById('siswaContainer');
+        container.innerHTML = '';
+        siswaData.forEach((sis, idx) => {
+            const fotoSrc = sis.foto || (idx%2===0 ? defaultPhoto : defaultGirl);
+            container.innerHTML += `<div class="student-card"><div class="student-avatar" data-idx="${idx}"><img src="${fotoSrc}" onerror="this.src='${defaultPhoto}'"></div><div class="student-name">${escapeHtml(sis.nama)}</div>${editMode ? `<button class="edit-btn edit-siswa" data-idx="${idx}">Edit</button><button class="edit-btn hapus-siswa" data-idx="${idx}" style="background:#C62828;">Hapus</button>` : ''}</div>`;
+        });
+        if(editMode){
+            document.querySelectorAll('.student-avatar').forEach(el => { el.addEventListener('click', (e) => { const idx = parseInt(el.dataset.idx); uploadFoto((base64) => { siswaData[idx].foto = base64; saveAll(); renderSiswa(); }); }); });
+            document.querySelectorAll('.edit-siswa').forEach(btn => { btn.addEventListener('click', (e) => { const idx = parseInt(btn.dataset.idx); const newName = prompt('Nama siswa:', siswaData[idx].nama); if(newName?.trim()){ siswaData[idx].nama = newName.trim(); saveAll(); renderSiswa(); } }); });
+            document.querySelectorAll('.hapus-siswa').forEach(btn => { btn.addEventListener('click', (e) => { const idx = parseInt(btn.dataset.idx); if(confirm(`Hapus ${siswaData[idx].nama}?`)){ siswaData.splice(idx,1); saveAll(); renderSiswa(); } }); });
+        }
+        document.getElementById('tambahSiswaWrapper').innerHTML = editMode ? `<button class="tambah-btn" id="tambahSiswaBtn"><i class="fas fa-plus"></i> Tambah Siswa</button>` : '';
+        if(editMode) document.getElementById('tambahSiswaBtn')?.addEventListener('click', () => { const newName = prompt('Nama siswa baru:'); if(newName?.trim()){ siswaData.push({ nama: newName.trim(), foto: '' }); saveAll(); renderSiswa(); } });
+    }
+
+    // PERBAIKAN UTAMA: renderPiket dengan chip nama
+    function renderPiket() {
+        const tbody = document.getElementById('piketBody');
+        tbody.innerHTML = '';
+        const days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+        days.forEach(day => {
+            const petugas = piketData[day] || [];
+            let htmlCell = '';
+            if (petugas.length === 0) {
+                htmlCell = '<span class="piket-kosong">— (belum diisi)</span>';
+            } else {
+                petugas.forEach(nama => {
+                    htmlCell += `<span class="piket-nama">${escapeHtml(nama)}</span>`;
+                });
+            }
+            tbody.innerHTML += `<tr><td style="color:#FFE082; font-weight:bold;">${day}</td><td>${htmlCell}</td></tr>`;
+        });
+        document.getElementById('editPiketWrapper').innerHTML = editMode ? `<button class="edit-btn" id="editPiketBtn">✏️ Edit Piket</button>` : '';
+        if(editMode) document.getElementById('editPiketBtn')?.addEventListener('click', () => { const newPiket = prompt('Edit piket (JSON):', JSON.stringify(piketData)); if(newPiket) try { piketData = JSON.parse(newPiket); saveAll(); renderPiket(); } catch(e) { alert('JSON salah'); } });
+    }
+
+    function renderJadwal() {
+        const tbody = document.getElementById('jadwalBody');
+        tbody.innerHTML = '';
+        const days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+        days.forEach(day => {
+            const pel = jadwalData[day] || [];
+            const pelText = pel.length ? pel.join(', ') : '—';
+            tbody.innerHTML += `<tr><td style="color:#FFE082; font-weight:bold;">${day}</td><td>${escapeHtml(pelText)}</td></tr>`;
+        });
+        document.getElementById('editJadwalWrapper').innerHTML = editMode ? `<button class="edit-btn" id="editJadwalBtn">✏️ Edit Jadwal</button>` : '';
+        if(editMode) document.getElementById('editJadwalBtn')?.addEventListener('click', () => { const newJadwal = prompt('Edit jadwal (JSON):', JSON.stringify(jadwalData)); if(newJadwal) try { jadwalData = JSON.parse(newJadwal); saveAll(); renderJadwal(); } catch(e) { alert('JSON salah'); } });
+    }
+
+    function renderGaleri() {
+        const container = document.getElementById('galleryContainer');
+        container.innerHTML = '';
+        galeri.forEach((img, idx) => { container.innerHTML += `<div class="gallery-item"><img src="${img}">${editMode ? `<div class="delete-overlay" data-idx="${idx}"><i class="fas fa-trash"></i></div>` : ''}</div>`; });
+        if(editMode){ document.querySelectorAll('.delete-overlay').forEach(el => { el.addEventListener('click', (e) => { const idx = parseInt(el.dataset.idx); galeri.splice(idx,1); saveAll(); renderGaleri(); }); }); }
+        document.getElementById('tambahFotoWrapper').innerHTML = editMode ? `<button class="tambah-btn" id="tambahFotoBtn"><i class="fas fa-camera"></i> Tambah Foto</button>` : '';
+        if(editMode) document.getElementById('tambahFotoBtn')?.addEventListener('click', () => { uploadFoto((base64) => { galeri.push(base64); saveAll(); renderGaleri(); }); });
+    }
+
+    function renderAll() { renderWali(); renderStruktur(); renderSiswa(); renderPiket(); renderJadwal(); renderGaleri(); }
+    document.getElementById('editModeBtn').addEventListener('click', () => { editMode = !editMode; document.getElementById('editModeBtn').innerHTML = editMode ? '<i class="fas fa-unlock"></i> Mode Edit: ON' : '<i class="fas fa-lock"></i> Mode Edit: OFF'; renderAll(); });
+    function escapeHtml(str) { if(!str) return ''; return str.replace(/[&<>]/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;' }[m])); }
+    loadData();
+</script>
+</body>
+</html>
